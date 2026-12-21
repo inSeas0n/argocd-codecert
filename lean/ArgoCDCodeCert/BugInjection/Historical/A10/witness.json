@@ -1,0 +1,16 @@
+{
+  "bug_id": "A10",
+  "slug": "extension_headers_and_rbac_collapse",
+  "advisory_id": "GHSA-fjhc-m6c2-3224",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 8.2,
+  "cwe": "CWE-290",
+  "pillar": "IV",
+  "upstream_fix_commit": "c7cc01836f95d6c025abbfb7e7fbea71955c86ea",
+  "target_files": [
+    "server/extension/extension.go"
+  ],
+  "witness_token": "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_buggy_violates_spec"
+}

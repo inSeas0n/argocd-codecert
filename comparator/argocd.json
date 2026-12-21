@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "challenge_module": "Challenge",
+  "solution_module": "ArgoCDCodeCert",
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "enable_nanoda": true,
+  "theorems": [
+    "ArgoCDCodeCert.Proofs.GitConfinementProofs.a1_git_bare_explicit_sound",
+    "ArgoCDCodeCert.Proofs.GitConfinementProofs.a2_jsonnet_confined_importer_sound",
+    "ArgoCDCodeCert.Proofs.GitConfinementProofs.a3_ssh_proxy_url_validation_sound",
+    "ArgoCDCodeCert.Proofs.ArchiveHelmProofs.a4_tar_symlink_dst_containment_sound",
+    "ArgoCDCodeCert.Proofs.ArchiveHelmProofs.a5_helm_release_name_dns1123_sound",
+    "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a6_delete_hook_appproject_authz_sound",
+    "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a7_repo_upsert_update_rbac_sound",
+    "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a8_appset_delete_namespace_guard_sound",
+    "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a9_cluster_reserved_annotations_excluded_sound",
+    "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a10_extension_headers_and_rbac_sound",
+    "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a11_badge_svg_html_escape_sound",
+    "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a12_login_256stripe_ratelimit_sound",
+    "ArgoCDCodeCert.Proofs.MasterSoundness.argocd_v3_6_7_master_soundness",
+    "ArgoCDCodeCert.BugInjection.Historical.A1.a1_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A2.a2_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A3.a3_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A4.a4_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A5.a5_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A6.a6_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A7.a7_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A8.a8_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A9.a9_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_second_clause_rbac_collapse",
+    "ArgoCDCodeCert.BugInjection.Historical.A11.a11_disproof_buggy_violates_spec",
+    "ArgoCDCodeCert.BugInjection.Historical.A12.a12_disproof_buggy_violates_spec"
+  ],
+  "file_sha256": {
+    "lean/lake-manifest.json": "4877b44c480198965f460c89d3867be03f43fb56bc743744357682039e101640",
+    "lean/lakefile.toml": "79c6f956673e63f2027a68b8f5f48e510aab3e5b67866d225ae76e4ccd46988a",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+  },
+  "comparator_hash": "dd4f0f77f11e5282a3098470b3b4ce8df06591799cdbb026adbad0bd20b0ea91",
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 26
+  }
+}

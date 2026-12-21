@@ -1,0 +1,16 @@
+{
+  "bug_id": "A9",
+  "slug": "cluster_generator_secret_annot_leak",
+  "advisory_id": "GHSA-hr74-g9pw-j38m",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 7.7,
+  "cwe": "CWE-200",
+  "pillar": "III",
+  "upstream_fix_commit": "3bc9cb6ce0cb378dda87637df7aad8b9dcd7649d",
+  "target_files": [
+    "applicationset/generators/cluster.go"
+  ],
+  "witness_token": "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A9.a9_disproof_buggy_violates_spec"
+}

@@ -1,0 +1,17 @@
+{
+  "bug_id": "A2",
+  "slug": "jsonnet_unconfined_import",
+  "advisory_id": "GHSA-m3vr-7329-44ww",
+  "cve_id": "CVE-2026-113672",
+  "severity": "CRITICAL",
+  "cvss": 9.9,
+  "cwe": "CWE-22",
+  "pillar": "I",
+  "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+  "target_files": [
+    "reposerver/repository/repository.go",
+    "util/io/files/util.go"
+  ],
+  "witness_token": "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A2.a2_disproof_buggy_violates_spec"
+}

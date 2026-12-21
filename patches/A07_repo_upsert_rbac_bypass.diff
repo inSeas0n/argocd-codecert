@@ -1,0 +1,25 @@
+diff --git a/server/repository/repository.go b/server/repository/repository.go
+--- a/server/repository/repository.go
++++ b/server/repository/repository.go
+@@ -480,9 +480,7 @@
+ 			repo, err = existing, nil
+ 		case q.Upsert:
+ 			r.Project = q.Repo.Project
+-			// Go through the update handler so upsert needs the same
+-			// `repositories, update` permission as a direct update.
+-			return s.UpdateRepository(ctx, &repositorypkg.RepoUpdateRequest{Repo: r})
++			return s.db.UpdateRepository(ctx, r)
+ 		default:
+ 			return nil, status.Error(codes.InvalidArgument, argo.GenerateSpecIsDifferentErrorMessage("repository", existing, r))
+ 		}
+@@ -527,9 +525,7 @@
+ 		case reflect.DeepEqual(existing, q.Repo):
+ 			repo, err = existing, nil
+ 		case q.Upsert:
+-			// Go through the update handler so upsert needs the same
+-			// `write-repositories, update` permission as a direct update.
+-			return s.UpdateWriteRepository(ctx, &repositorypkg.RepoUpdateRequest{Repo: q.Repo})
++			return s.db.UpdateWriteRepository(ctx, q.Repo)
+ 		default:
+ 			return nil, status.Error(codes.InvalidArgument, argo.GenerateSpecIsDifferentErrorMessage("write repository", existing, q.Repo))
+ 		}

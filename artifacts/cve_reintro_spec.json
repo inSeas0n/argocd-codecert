@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/argoproj/argo-cd",
+  "upstream_tag": "v3.6.7",
+  "upstream_commit": "803c55c4f03d8800ec228b9c24dd302c23df2ec1",
+  "copy_ignore": [
+    ".git",
+    "lean/.lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "ui",
+    "e2e",
+    "manifests",
+    "testdata2",
+    "testdata3",
+    "link-to-nowhere",
+    "out-of-bounds-link",
+    "out-of-bounds-values-file-link",
+    "badlink",
+    "badlink2",
+    "badlink3",
+    "symlink-exploit",
+    "bam",
+    "bar",
+    "baz"
+  ],
+  "cases": [
+    {
+      "case_id": "A1_GHSA-32j2-vqvw-hj3m",
+      "bug_id": "A1",
+      "advisory_id": "GHSA-32j2-vqvw-hj3m",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "CRITICAL",
+      "cvss": "9.9",
+      "cwe": "CWE-78",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "55f358ee2a34f1b76dcc87e274c75b59c5ef82e7",
+      "pillar": "git_confinement",
+      "target_files": [
+        "util/git/client.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A01_git_bare_repo_rce.diff",
+      "patch_sha256": "308870e94c61620ac5b9edb389647796745abb184ac9ddbc33846aa2b85f9973",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./util/git",
+        "TestCodeCert_A1_GitBareExplicit",
+        "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE"
+      ],
+      "expected_witness_token": "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A1/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A1.a1_disproof_buggy_violates_spec",
+      "summary": "builtinGitConfig omitted safe.bareRepository=explicit allowing broken .git work trees to execute committed bare-repo config"
+    },
+    {
+      "case_id": "A2_CVE-2026-113672",
+      "bug_id": "A2",
+      "advisory_id": "GHSA-m3vr-7329-44ww",
+      "cve_id": "CVE-2026-113672",
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "CRITICAL",
+      "cvss": "9.9",
+      "cwe": "CWE-22",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+      "pillar": "git_confinement",
+      "target_files": [
+        "reposerver/repository/repository.go",
+        "util/io/files/util.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A02_jsonnet_unconfined_import.diff",
+      "patch_sha256": "42ce86a14eb8ccaf6662c9dd6dfdeb5a7cfd47d1746ec651f8d5dbabbb48a7d9",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./reposerver/repository",
+        "TestCodeCert_A2_JsonnetConfinedImporter",
+        "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE"
+      ],
+      "expected_witness_token": "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A2/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A2.a2_disproof_buggy_violates_spec",
+      "summary": "makeJsonnetVM used raw jsonnet.FileImporter without confinedImporter and files.ResolveInbound symlink containment"
+    },
+    {
+      "case_id": "A3_CVE-2026-55797",
+      "bug_id": "A3",
+      "advisory_id": "GHSA-j6cw-g6p4-7hch",
+      "cve_id": "CVE-2026-55797",
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "cwe": "CWE-78",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+      "pillar": "git_confinement",
+      "target_files": [
+        "util/git/creds.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A03_ssh_proxy_url_injection.diff",
+      "patch_sha256": "6196abad9e1360006ca0272075f598611173832823c8a09e7034c07913f43f7f",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./util/git",
+        "TestCodeCert_A3_SshProxyUrlValidation",
+        "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION"
+      ],
+      "expected_witness_token": "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A3/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A3.a3_disproof_buggy_violates_spec",
+      "summary": "SSH Git proxy URLs bypassed scheme, validProxyHostRegexp, and TCP port validation enabling ProxyCommand injection"
+    },
+    {
+      "case_id": "A4_GHSA-rq7v-q562-vwcq",
+      "bug_id": "A4",
+      "advisory_id": "GHSA-rq7v-q562-vwcq",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "cwe": "CWE-22",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "f980990402cabca4cfd8e31e499b87ee9d097d25",
+      "pillar": "archive_helm",
+      "target_files": [
+        "util/io/files/tar.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A04_tar_symlink_dst_escape.diff",
+      "patch_sha256": "7bbd7a9fff027820b091dfd3d2670a40c1ef96dbbca8c2ee3863b924ed6b9ac8",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./util/io/files",
+        "TestCodeCert_A4_TarSymlinkContainment",
+        "WITNESS_A4_TAR_SYMLINK_ESCAPE"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A4_TAR_SYMLINK_ESCAPE"
+      ],
+      "expected_witness_token": "WITNESS_A4_TAR_SYMLINK_ESCAPE",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A4/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A4.a4_disproof_buggy_violates_spec",
+      "summary": "untar skipped rejectSymlinkAncestors and parent-relative dstRoot.Stat symlink containment allowing out-of-root writes"
+    },
+    {
+      "case_id": "A5_GHSA-v2hj-322q-6cg4",
+      "bug_id": "A5",
+      "advisory_id": "GHSA-v2hj-322q-6cg4",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "MEDIUM",
+      "cvss": "6.5",
+      "cwe": "CWE-94",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+      "pillar": "archive_helm",
+      "target_files": [
+        "util/helm/cmd.go",
+        "reposerver/repository/repository.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A05_helm_release_name_template_injection.diff",
+      "patch_sha256": "78e287c093f57c9efc677041c0e0954cc82dba4e380c01cc7f51bbe815efa684",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./util/helm",
+        "TestCodeCert_A5_HelmReleaseNameValidation",
+        "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ"
+      ],
+      "expected_witness_token": "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A5/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A5.a5_disproof_buggy_violates_spec",
+      "summary": "Helm template passed unvalidated releaseName to --name-template enabling Go/sprig template execution and flag injection"
+    },
+    {
+      "case_id": "A6_CVE-2026-77459",
+      "bug_id": "A6",
+      "advisory_id": "GHSA-fmxq-cgp8-87wp",
+      "cve_id": "CVE-2026-77459",
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "CRITICAL",
+      "cvss": "9.9",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+      "pillar": "rbac_appset",
+      "target_files": [
+        "controller/hook.go",
+        "controller/appcontroller.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A06_delete_hook_appproject_bypass.diff",
+      "patch_sha256": "5fca7e9685123507baec9423ee250e00ffd3e5250ddfa62dbe5d4cc75e94fe56",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./controller",
+        "TestCodeCert_A6_DeleteHookAppProjectAuthz",
+        "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS"
+      ],
+      "expected_witness_token": "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A6/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A6.a6_disproof_buggy_violates_spec",
+      "summary": "executeHooks skipped discovery IsNamespaced and AppProject validateSyncPermissions on PreDelete and PostDelete hooks"
+    },
+    {
+      "case_id": "A7_GHSA-mfgm-4p7x-3ccr",
+      "bug_id": "A7",
+      "advisory_id": "GHSA-mfgm-4p7x-3ccr",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "7.7",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+      "pillar": "rbac_appset",
+      "target_files": [
+        "server/repository/repository.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A07_repo_upsert_rbac_bypass.diff",
+      "patch_sha256": "d49625f2c1016f9aeb15516f18363e191e4ddfcd52a4fe3ae44e57f13793de13",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./server/repository",
+        "TestCodeCert_A7_RepoUpsertUpdateRbac",
+        "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS"
+      ],
+      "expected_witness_token": "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A7/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A7.a7_disproof_buggy_violates_spec",
+      "summary": "CreateRepository(Upsert=true) called s.db.UpdateRepository directly bypassing repositories update RBAC checks"
+    },
+    {
+      "case_id": "A8_GHSA-rvmf-gjc9-wjgq",
+      "bug_id": "A8",
+      "advisory_id": "GHSA-rvmf-gjc9-wjgq",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "7.1",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+      "pillar": "rbac_appset",
+      "target_files": [
+        "server/applicationset/applicationset.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A08_appset_delete_ns_bypass.diff",
+      "patch_sha256": "113e6d7822a844b7c410db2e697d53b7c94255c886dd6942a9e2f2f83bbedf65",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./server/applicationset",
+        "TestCodeCert_A8_AppSetDeleteNamespaceGuard",
+        "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS"
+      ],
+      "expected_witness_token": "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A8/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A8.a8_disproof_buggy_violates_spec",
+      "summary": "ApplicationSet Server.Delete omitted isNamespaceEnabled guard allowing deletion in disallowed namespaces"
+    },
+    {
+      "case_id": "A9_GHSA-hr74-g9pw-j38m",
+      "bug_id": "A9",
+      "advisory_id": "GHSA-hr74-g9pw-j38m",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "7.7",
+      "cwe": "CWE-200",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "3bc9cb6ce0cb378dda87637df7aad8b9dcd7649d",
+      "pillar": "rbac_appset",
+      "target_files": [
+        "applicationset/generators/cluster.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A09_cluster_generator_secret_annot_leak.diff",
+      "patch_sha256": "6964a712e441549d75bf81e71cc9b53d48627741bdeade47f099390cd3e7a34e",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./applicationset/generators",
+        "TestCodeCert_A9_ClusterReservedAnnotations",
+        "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK"
+      ],
+      "expected_witness_token": "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A9/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A9.a9_disproof_buggy_violates_spec",
+      "summary": "ClusterGenerator exposed raw cluster Secret annotations including last-applied-configuration and refresh triggers"
+    },
+    {
+      "case_id": "A10_GHSA-fjhc-m6c2-3224",
+      "bug_id": "A10",
+      "advisory_id": "GHSA-fjhc-m6c2-3224",
+      "cve_id": null,
+      "companion_advisory_id": "GHSA-g3ff-q88g-chrj",
+      "companion_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "cwe": "CWE-290",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "c7cc01836f95d6c025abbfb7e7fbea71955c86ea",
+      "pillar": "api_auth_badge",
+      "target_files": [
+        "server/extension/extension.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A10_extension_headers_and_rbac_collapse.diff",
+      "patch_sha256": "a7530db2e5b21915245edaff1fa9016fe0939f3f103c94286c1a5b6b440f191b",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./server/extension",
+        "TestCodeCert_A10_ExtensionHeadersAndRbac",
+        "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE"
+      ],
+      "expected_witness_token": "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A10/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_buggy_violates_spec",
+      "summary": "Extension proxy forwarded client-spoofed Argo CD headers and collapsed cross-namespace apps to 2-segment RBAC"
+    },
+    {
+      "case_id": "A11_GHSA-88wr-8qw5-5gwv",
+      "bug_id": "A11",
+      "advisory_id": "GHSA-88wr-8qw5-5gwv",
+      "cve_id": null,
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "8.7",
+      "cwe": "CWE-79",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "c0fb624ac3586e5a4158e1a9030b0c660515dfdd",
+      "pillar": "api_auth_badge",
+      "target_files": [
+        "server/badge/badge.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A11_badge_svg_stored_xss.diff",
+      "patch_sha256": "8389eb3a01abf902c33f1105f068b1b4ba5cf5ed6a1bcf985301a5f74f1a8ffc",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./server/badge",
+        "TestCodeCert_A11_BadgeSvgHtmlEscape",
+        "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS"
+      ],
+      "expected_witness_token": "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A11/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A11.a11_disproof_buggy_violates_spec",
+      "summary": "Status badge replaceFirstGroupSubMatch omitted html.EscapeString enabling stored SVG XSS"
+    },
+    {
+      "case_id": "A12_CVE-2025-61560",
+      "bug_id": "A12",
+      "advisory_id": "GHSA-4439-h7jw-5cjj",
+      "cve_id": "CVE-2025-61560",
+      "companion_advisory_id": null,
+      "companion_commit": null,
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-362",
+      "first_fixed_tag": "v3.6.7",
+      "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+      "pillar": "api_auth_badge",
+      "target_files": [
+        "util/session/sessionmanager.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/A12_login_ratelimit_race_bypass.diff",
+      "patch_sha256": "26644511b4a6677be0ac6d5d11c4c7a615c8a820b31291c6afca7a6fb707bb04",
+      "patch_cwd": "third_party/argo-cd",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./util/session",
+        "TestCodeCert_A12_LoginStripeRateLimit",
+        "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS"
+      ],
+      "expected_witness_token": "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS",
+      "lean_disproof_file": "lean/ArgoCDCodeCert/BugInjection/Historical/A12/Disproof.lean",
+      "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A12.a12_disproof_buggy_violates_spec",
+      "summary": "VerifyUsernamePassword lacked 256-stripe fnv32a mutex serialization allowing concurrent bursts to bypass login rate limits"
+    }
+  ]
+}

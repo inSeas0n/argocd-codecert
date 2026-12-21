@@ -1,0 +1,16 @@
+{
+  "bug_id": "A11",
+  "slug": "badge_svg_stored_xss",
+  "advisory_id": "GHSA-88wr-8qw5-5gwv",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 8.7,
+  "cwe": "CWE-79",
+  "pillar": "IV",
+  "upstream_fix_commit": "c0fb624ac3586e5a4158e1a9030b0c660515dfdd",
+  "target_files": [
+    "server/badge/badge.go"
+  ],
+  "witness_token": "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A11.a11_disproof_buggy_violates_spec"
+}

@@ -1,0 +1,14 @@
+diff --git a/util/session/sessionmanager.go b/util/session/sessionmanager.go
+--- a/util/session/sessionmanager.go
++++ b/util/session/sessionmanager.go
+@@ -464,9 +464,7 @@
+ 
+ // VerifyUsernamePassword verifies if a username/password combo is correct
+ func (mgr *SessionManager) VerifyUsernamePassword(username string, password string) error {
+-	// Prevent race condition by serializing login attempts for this username
+-	unlock := mgr.lockUser(username)
+-	defer unlock()
++	_ = mgr.lockUser
+ 
+ 	if password == "" {
+ 		return status.Errorf(codes.Unauthenticated, blankPasswordError)

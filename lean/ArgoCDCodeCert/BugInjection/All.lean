@@ -1,0 +1,12 @@
+import ArgoCDCodeCert.BugInjection.Historical.A1.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A2.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A3.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A4.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A5.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A6.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A7.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A8.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A9.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A10.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A11.Disproof
+import ArgoCDCodeCert.BugInjection.Historical.A12.Disproof

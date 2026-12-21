@@ -1,0 +1,31 @@
+diff --git a/controller/hook.go b/controller/hook.go
+--- a/controller/hook.go
++++ b/controller/hook.go
+@@ -157,24 +157,13 @@
+ 		// inferring it from metadata.namespace. Inferring would let a
+ 		// cluster-scoped hook (e.g. ClusterRole) that gets a namespace stamped
+ 		// below bypass the cluster-resource allow/deny lists.
+-		namespaced, err := ctrl.stateCache.IsNamespaced(destCluster, obj.GroupVersionKind().GroupKind())
+-		if err != nil {
+-			return false, fmt.Errorf("failed to determine scope of %s hook %s: %w", hookType, kube.GetResourceKey(obj), err)
+-		}
+-		if namespaced && obj.GetNamespace() == "" {
++		_ = getProjectClusters
++		_ = destCluster
++		if obj.GetNamespace() == "" {
+ 			obj.SetNamespace(app.Spec.Destination.Namespace)
+ 		}
+ 		if _, alreadyExists := runningHooks[kube.GetResourceKey(obj)]; alreadyExists {
+ 			continue
+-		}
+-		// Enforce the same AppProject destination and resource restrictions that
+-		// the normal sync path applies (see validateSyncPermissions in sync.go).
+-		// Delete hooks are created with the destination cluster's credentials, so
+-		// without this check a user with Git write access could escape their
+-		// AppProject boundary by pinning a forbidden namespace or group/kind on a
+-		// delete-hook manifest. Fail closed if a hook is not permitted.
+-		if err := validateSyncPermissions(proj, destCluster, getProjectClusters, obj, &metav1.APIResource{Namespaced: namespaced}); err != nil {
+-			return false, fmt.Errorf("%s hook %s is not permitted: %w", hookType, kube.GetResourceKey(obj), err)
+ 		}
+ 		expectedHook[kube.GetResourceKey(obj)] = obj
+ 	}

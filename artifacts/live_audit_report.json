@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "repo": "argocd-codecert",
+  "upstream_repo": "https://github.com/argoproj/argo-cd",
+  "upstream_tag": "v3.6.7",
+  "upstream_commit": "803c55c4f03d8800ec228b9c24dd302c23df2ec1",
+  "audit_mode": "defensive_offline_static",
+  "files_audited": 14,
+  "pin_mismatches": [],
+  "checks_total": 12,
+  "checks_passed": 12,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "legacy_status": "CLEAR FOR MANUAL PUBLIC RELEASE",
+  "disclosure_url": "https://github.com/argoproj/argo-cd/security/advisories/new",
+  "checks": [
+    {
+      "id": "A1",
+      "advisory": "GHSA-32j2-vqvw-hj3m",
+      "file": "util/git/client.go",
+      "passed": true,
+      "detail": "builtinGitConfig pins safe.bareRepository=explicit and exports BuiltinGitConfigEnv"
+    },
+    {
+      "id": "A2",
+      "advisory": "CVE-2026-113672",
+      "file": "reposerver/repository/repository.go",
+      "passed": true,
+      "detail": "makeJsonnetVM installs confinedImporter validated via files.ResolveInbound + IsRegular"
+    },
+    {
+      "id": "A3",
+      "advisory": "CVE-2026-55797",
+      "file": "util/git/creds.go",
+      "passed": true,
+      "detail": "SSH/HTTP proxy URLs strictly enforce scheme allowlist, host regex/IPv6, and TCP port 1-65535"
+    },
+    {
+      "id": "A4",
+      "advisory": "GHSA-rq7v-q562-vwcq",
+      "file": "util/io/files/tar.go",
+      "passed": true,
+      "detail": "untar confines extraction with os.OpenRoot, rejectSymlinkAncestors, and parent-relative dstRoot.Stat"
+    },
+    {
+      "id": "A5",
+      "advisory": "GHSA-v2hj-322q-6cg4",
+      "file": "util/helm/cmd.go",
+      "passed": true,
+      "detail": "Helm releaseName validated against DNS-1123 <= 53 and passed positionally (no --name-template)"
+    },
+    {
+      "id": "A6",
+      "advisory": "CVE-2026-77459",
+      "file": "controller/hook.go",
+      "passed": true,
+      "detail": "PreDelete/PostDelete executeHooks uses discovery IsNamespaced and validateSyncPermissions"
+    },
+    {
+      "id": "A7",
+      "advisory": "GHSA-mfgm-4p7x-3ccr",
+      "file": "server/repository/repository.go",
+      "passed": true,
+      "detail": "CreateRepository and CreateWriteRepository upsert routes through Update* RBAC handlers"
+    },
+    {
+      "id": "A8",
+      "advisory": "GHSA-rvmf-gjc9-wjgq",
+      "file": "server/applicationset/applicationset.go",
+      "passed": true,
+      "detail": "ApplicationSet Delete enforces isNamespaceEnabled before Get/Delete"
+    },
+    {
+      "id": "A9",
+      "advisory": "GHSA-hr74-g9pw-j38m",
+      "file": "applicationset/generators/cluster.go",
+      "passed": true,
+      "detail": "ClusterGenerator filters all 7 reserved annotations including last-applied-configuration"
+    },
+    {
+      "id": "A10",
+      "advisory": "GHSA-fjhc-m6c2-3224+GHSA-g3ff-q88g-chrj",
+      "file": "server/extension/extension.go",
+      "passed": true,
+      "detail": "Extension proxy strips 5 conditional headers, deduplicates App/Project headers, and passes m.namespace to RBACName"
+    },
+    {
+      "id": "A11",
+      "advisory": "GHSA-88wr-8qw5-5gwv",
+      "file": "server/badge/badge.go",
+      "passed": true,
+      "detail": "Badge replaceFirstGroupSubMatch XML/HTML-escapes all substituted SVG text"
+    },
+    {
+      "id": "A12",
+      "advisory": "CVE-2025-61560",
+      "file": "util/session/sessionmanager.go",
+      "passed": true,
+      "detail": "VerifyUsernamePassword serializes per-username attempts via 256-stripe fnv32a mutexes"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "repo": "argoproj/argo-cd",
+  "url": "https://github.com/argoproj/argo-cd",
+  "clone_url": "https://github.com/argoproj/argo-cd.git",
+  "tag": "v3.6.7",
+  "version": "3.6.7",
+  "commit": "803c55c4f03d8800ec228b9c24dd302c23df2ec1",
+  "license": "Apache-2.0",
+  "go_version": "1.27.0",
+  "digest_normalization": "lf_canonical",
+  "excluded_platform_specific_files": [
+    "util/kustomize/helmwrapper.go",
+    "util/kustomize/gitwrapper.go"
+  ],
+  "advisory_fix_commits": {
+    "A1": "55f358ee2a34f1b76dcc87e274c75b59c5ef82e7",
+    "A2": "d5dd7019ee65be8895133fe4df554e28074242c4",
+    "A3": "d5dd7019ee65be8895133fe4df554e28074242c4",
+    "A4": "f980990402cabca4cfd8e31e499b87ee9d097d25",
+    "A5": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+    "A6": "d5dd7019ee65be8895133fe4df554e28074242c4",
+    "A7": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+    "A8": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+    "A9": "3bc9cb6ce0cb378dda87637df7aad8b9dcd7649d",
+    "A10": "c7cc01836f95d6c025abbfb7e7fbea71955c86ea",
+    "A10_companion": "d5dd7019ee65be8895133fe4df554e28074242c4",
+    "A11": "c0fb624ac3586e5a4158e1a9030b0c660515dfdd",
+    "A12": "d5dd7019ee65be8895133fe4df554e28074242c4"
+  },
+  "core_files_sha256": {
+    "util/git/client.go": "41b93b89c516b55a0ba4d3a871e2f14503cf9c33acf0608e20fb0ca3cf50cca8",
+    "reposerver/repository/repository.go": "b4fc1438667ba31adabddae6cdd993e6e3f6fff1abd1755f94b1f97b3d04c8b9",
+    "util/io/files/util.go": "17137b4787795c90b272b94659782fe64f089aaef109b5533c551200b09595e5",
+    "util/git/creds.go": "76523970e05b6335d667f240a5cea2a05bd82e52653d23be827009c0a9c9bf20",
+    "util/io/files/tar.go": "64292ceaace67686b08d5b16563542d60b10b5e3b22a2968dbf0b5040f74dbcb",
+    "util/helm/cmd.go": "4020d12fc93f9f0d2e96461a19a7cfd412a3b406e776d5147a269073a4b4edd7",
+    "controller/hook.go": "d38754258572acb3690710d984868d515956507647d9fd6b990d543e1900fc1d",
+    "controller/appcontroller.go": "ab0710576d4e012f131591bce33a8c00fdcd5eea26bff76092bac8a0f6a0bb69",
+    "server/repository/repository.go": "47e101a70975ad0933851a521778d5fab5a1d66c1ffff77e5a3c3bf84d969fba",
+    "server/applicationset/applicationset.go": "8119d6891324863db2fb6fcc5cf6413b92d0a2fe4dd708f2893dd39b5a17bd58",
+    "applicationset/generators/cluster.go": "b0545f148091c906359a2e55fc62bfd2948c6aab9634b0af8335621e39751534",
+    "server/extension/extension.go": "77df8cdbe8f57dd20232b6caa53da7db0edfe9c9f8b057bce894d4301735bf32",
+    "server/badge/badge.go": "f4ef1008c03b03e222edc8695777a5ef193e4cc6629240f985c61fb0bb3552cb",
+    "util/session/sessionmanager.go": "a1e93f4d34a1b014595a0abf642f7e978859b0eec4baf00ab334e22f182d36be"
+  }
+}

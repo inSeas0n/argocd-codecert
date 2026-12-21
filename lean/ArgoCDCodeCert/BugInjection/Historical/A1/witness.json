@@ -1,0 +1,16 @@
+{
+  "bug_id": "A1",
+  "slug": "git_bare_repo_rce",
+  "advisory_id": "GHSA-32j2-vqvw-hj3m",
+  "cve_id": null,
+  "severity": "CRITICAL",
+  "cvss": 9.9,
+  "cwe": "CWE-78",
+  "pillar": "I",
+  "upstream_fix_commit": "55f358ee2a34f1b76dcc87e274c75b59c5ef82e7",
+  "target_files": [
+    "util/git/client.go"
+  ],
+  "witness_token": "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A1.a1_disproof_buggy_violates_spec"
+}

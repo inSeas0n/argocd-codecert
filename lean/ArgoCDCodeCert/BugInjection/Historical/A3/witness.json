@@ -1,0 +1,16 @@
+{
+  "bug_id": "A3",
+  "slug": "ssh_proxy_url_injection",
+  "advisory_id": "GHSA-j6cw-g6p4-7hch",
+  "cve_id": "CVE-2026-55797",
+  "severity": "HIGH",
+  "cvss": 8.8,
+  "cwe": "CWE-78",
+  "pillar": "I",
+  "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+  "target_files": [
+    "util/git/creds.go"
+  ],
+  "witness_token": "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A3.a3_disproof_buggy_violates_spec"
+}

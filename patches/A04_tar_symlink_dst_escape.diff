@@ -1,0 +1,45 @@
+diff --git a/util/io/files/tar.go b/util/io/files/tar.go
+--- a/util/io/files/tar.go
++++ b/util/io/files/tar.go
+@@ -150,39 +150,12 @@
+ 			// path, so dir/up -> .. plus dir/up/escape -> ../secret looks like
+ 			// dir/secret (in bounds), but the kernel resolves through dir/up and
+ 			// escapes to dstRoot/../secret.
+-			err := rejectSymlinkAncestors(dstRoot, header.Name)
+-			if err != nil {
+-				return err
+-			}
+-
+ 			baseDir := filepath.Dir(header.Name)
+-
+-			err = dstRoot.MkdirAll(baseDir, 0o755)
++			err := dstRoot.MkdirAll(baseDir, 0o755)
+ 			if err != nil {
+ 				return fmt.Errorf("error creating nested folders: %w", err)
+ 			}
+-
+-			// os.Root.Symlink does not validate oldname (the link target); only newname.
+-			// Treat targets as relative to baseDir (absolute names are joined into a
+-			// root-relative path). With non-symlink parents, Join+Clean matches how
+-			// the kernel will resolve the link, so Root.Stat catches escapes.
+-			relativeLinkTargetFromDstPath := filepath.Join(baseDir, header.Linkname)
+-
+-			// Path for stat must be relative to dstPath for correct escape check
+-			_, err = dstRoot.Stat(relativeLinkTargetFromDstPath)
+-			if err != nil && !errors.Is(err, fs.ErrNotExist) {
+-				return fmt.Errorf("error checking symlink %q target: %w", relativeLinkTargetFromDstPath, err) // root escape or unexpected errors
+-			}
+-			// fs.ErrNotExist is allowed as the target file might not be created yet
+-			// the os.Root API checks the paths before other operations so getting fs.ErrNotExist means that the path is inside dstRoot
+-
+-			// Relativizing target path to baseDir as the link points from that directory
+-			relativeLinkTargetFromSymlinkBaseDir, err := filepath.Rel(baseDir, relativeLinkTargetFromDstPath)
+-			if err != nil {
+-				return fmt.Errorf("error relativizing link target: %w", err)
+-			}
+-
+-			err = dstRoot.Symlink(relativeLinkTargetFromSymlinkBaseDir, header.Name) // validates that header.Name is inside dstRoot
++			err = dstRoot.Symlink(header.Linkname, header.Name)
+ 			if err != nil {
+ 				return fmt.Errorf("error creating symlink: %w", err)
+ 			}

@@ -1,0 +1,19 @@
+diff --git a/server/badge/badge.go b/server/badge/badge.go
+--- a/server/badge/badge.go
++++ b/server/badge/badge.go
+@@ -2,7 +2,6 @@
+ 
+ import (
+ 	"fmt"
+-	"html"
+ 	"net/http"
+ 	"regexp"
+ 	"strconv"
+@@ -75,7 +74,6 @@
+ // replaceFirstGroupSubMatch replaces the first capture group of each match with repl,
+ // XML-escaped since it is inserted as SVG text content.
+ func replaceFirstGroupSubMatch(re *regexp.Regexp, str string, repl string) string {
+-	repl = html.EscapeString(repl)
+ 	var result strings.Builder
+ 	lastIndex := 0
+ 

@@ -1,0 +1,16 @@
+{
+  "bug_id": "A4",
+  "slug": "tar_symlink_dst_escape",
+  "advisory_id": "GHSA-rq7v-q562-vwcq",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 8.5,
+  "cwe": "CWE-22",
+  "pillar": "II",
+  "upstream_fix_commit": "f980990402cabca4cfd8e31e499b87ee9d097d25",
+  "target_files": [
+    "util/io/files/tar.go"
+  ],
+  "witness_token": "WITNESS_A4_TAR_SYMLINK_ESCAPE",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A4.a4_disproof_buggy_violates_spec"
+}

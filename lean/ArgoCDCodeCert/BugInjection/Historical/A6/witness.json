@@ -1,0 +1,17 @@
+{
+  "bug_id": "A6",
+  "slug": "delete_hook_appproject_bypass",
+  "advisory_id": "GHSA-fmxq-cgp8-87wp",
+  "cve_id": "CVE-2026-77459",
+  "severity": "CRITICAL",
+  "cvss": 9.9,
+  "cwe": "CWE-863",
+  "pillar": "III",
+  "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+  "target_files": [
+    "controller/hook.go",
+    "controller/appcontroller.go"
+  ],
+  "witness_token": "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A6.a6_disproof_buggy_violates_spec"
+}

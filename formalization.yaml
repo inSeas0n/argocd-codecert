@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "ArgoCDCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification & 12/12 Bug-Injection Suite for argoproj/argo-cd v3.6.7"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice,
+    0 Quot.sound; axioms strictly <= {propext}) real-code formal verification of Git/Jsonnet
+    repository confinement, archive extraction and Helm release validation, multi-tenant
+    AppProject/Repository/ApplicationSet RBAC, and extension proxy headers, SVG badge escaping,
+    and 256-stripe login rate limiting in `argoproj/argo-cd` pinned read-only at official release
+    tag `v3.6.7` (`803c55c4f03d8800ec228b9c24dd302c23df2ec1`, Apache-2.0) across 12 verified
+    2026 security advisories (`A1-A12`: 3 CRITICAL, 8 HIGH, 1 MEDIUM). Vendors verbatim
+    `ConstellationCoreSingle.lean` v1.1.0 (`1c7e19f886f8`, 6 pillars including `ByteSec`,
+    strictly excluded from the project-owned Tier-1 TCB denominator) to certify 112 audited
+    public project theorems (108 zero-axiom `[]`, 4 `[propext]`-only; 26 curated headline
+    theorems restated and axiom-pinned in `lean/Challenge.lean`), paired with Dual-Layer
+    Pure-Go (`CGO_ENABLED=0`, `go1.27.4`) differential parity across 2,112 deterministic accept
+    and reject golden vectors across 11 targeted Go subpackages (0 mismatches, Pearson r = 1.0),
+    12/12 kernel-failing negative controls (`lean/neg/`), 12/12 isolated `TemporaryDirectory()`
+    CVE-reintroduction `PASS_BUG_CAUGHT` runs, and 5/5 Palomar independent Lean 4 kernel replay.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.DC"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68M14"
+    - "68M15"
+
+sources:
+  - title: "argoproj/argo-cd: Declarative Continuous Deployment for Kubernetes (tag v3.6.7, commit 803c55c4f03d8800ec228b9c24dd302c23df2ec1)"
+    authors:
+      - "The Argo Authors and CNCF Contributors"
+    id: "https://github.com/argoproj/argo-cd/tree/803c55c4f03d8800ec228b9c24dd302c23df2ec1"
+    type: "software"
+    location: "util/git/{client,creds}.go, reposerver/repository/repository.go, util/io/files/{util,tar}.go, util/helm/cmd.go, controller/{hook,appcontroller}.go, server/repository/repository.go, server/applicationset/applicationset.go, applicationset/generators/cluster.go, server/extension/extension.go, server/badge/badge.go, util/session/sessionmanager.go"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Go Argo CD release v3.6.7. All 12/12 verified 2026 advisories (A1-A12) are patched in 803c55c4f03d; bounded offline defensive audit confirmed 0 unpatched live vulnerabilities."
+  - title: "ConstellationCore: Pure-Init Lean 4.37.0 Shared Proof Canon (v1.1.0, commit 1c7e19f886f8)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25484247"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean"
+    relationship: "other"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Bit-exact vendored shared proof canon v1.1.0 providing ByteSec path/header confinement, CertComb checkAll combinators, and Protocol.TransSys reachability induction; strictly excluded from project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+    note: "Vendors bit-exact ConstellationCoreSingle.lean v1.1.0 (HEAD 1c7e19f886f8, 121,482 B, 2,466 raw lines) under lean/Vendor/."
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: "Methodological reference for the BugInjection/ and comparator/ non-vacuity verification pattern. Independent research; not affiliated with Google LLC or Google DeepMind."
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: "Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean, formalization.yaml (v0.4), and comparator.json convention (arXiv:2611.21749)."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning
+        (strictly `<= {propext}`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`,
+        `0` `native_decide`), `12/12` kernel-failing negative controls (`lean/neg/`), Dual-Layer
+        Pure-Go (`CGO_ENABLED=0`, `go1.27.4`) differential parity over `2,112` golden vectors
+        across `11` targeted subpackages (`0` mismatches, `r = 1.0`), `12/12`
+        `BugInjection/Historical/A1..A12/` disproofs, isolated TempDir `cve-reintro` (`12/12`
+        `PASS_BUG_CAUGHT`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Pure-Go verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4
+    Neon (XHigh); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live Go
+    parity checks, TempDir CVE-reintroductions, and 5-kernel replays (`lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) were independently
+    machine-checked. Independent research by Jordan D. Endres; not affiliated with, endorsed by,
+    sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc.,
+    Springer Nature / Nature Portfolio, the Cloud Native Computing Foundation (CNCF), or the
+    Argo Project.
+
+status:
+  scope: >-
+    Covers 52 positive Pure-Init Lean 4.37.0 modules under `lean/` (`Vendor/ConstellationCoreSingle.lean`,
+    `ArgoCDCodeCert/Spec/*`, `ArgoCDCodeCert/Proofs/*`, `ArgoCDCodeCert/BugInjection/Historical/A1..A12/*`,
+    `ArgoCDCodeCert/BugInjection/All.lean`, `ArgoCDCodeCert.lean`, `Challenge.lean`, `VerifyAxioms.lean`,
+    `EmitGoldenVectors.lean`; 114/114 Lake jobs, 0 `sorry`, 0 Mathlib, 0 `native_decide`,
+    0 `Classical.choice`, 0 `Quot.sound`, axioms strictly `<= {propext}`), 12 kernel-failing negative
+    controls (`lean/neg/`), 12 surgical reverse Go diffs (`patches/A01..A12_*.diff`), 11 disposable
+    white-box Go subpackage tests (`harness/whitebox/codecert_*_test.go`), and external black-box
+    Pure-Go harness (`harness/parity_test.go`). `lean/Challenge.lean` restates and axiom-pins 26 headline theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  lean_pos_files: 52
+  lean_neg_files: 12
+  total_vectors: 2112
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && agy-verify publish-audit --repos argocd-codecert --include-staging --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "ArgoCDCodeCert.Proofs.MasterSoundness.argocd_v3_6_7_master_soundness"
+      file: "lean/ArgoCDCodeCert/Proofs/MasterSoundness.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.GitConfinementProofs.a1_git_bare_explicit_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/GitConfinementProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.GitConfinementProofs.a2_jsonnet_confined_importer_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/GitConfinementProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.GitConfinementProofs.a3_ssh_proxy_url_validation_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/GitConfinementProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.ArchiveHelmProofs.a4_tar_symlink_dst_containment_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/ArchiveHelmProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.ArchiveHelmProofs.a5_helm_release_name_dns1123_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/ArchiveHelmProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a6_delete_hook_appproject_authz_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/RbacAppSetProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a7_repo_upsert_update_rbac_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/RbacAppSetProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a8_appset_delete_namespace_guard_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/RbacAppSetProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.RbacAppSetProofs.a9_cluster_reserved_annotations_excluded_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/RbacAppSetProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a10_extension_headers_and_rbac_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/ApiAuthBadgeProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a11_badge_svg_html_escape_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/ApiAuthBadgeProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.Proofs.ApiAuthBadgeProofs.a12_login_256stripe_ratelimit_sound"
+      file: "lean/ArgoCDCodeCert/Proofs/ApiAuthBadgeProofs.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A1.a1_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A2.a2_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A3.a3_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A4.a4_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A5.a5_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A6.a6_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A7.a7_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A7/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A8.a8_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A8/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A9.a9_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A9/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A10.a10_disproof_second_clause_rbac_collapse"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A11.a11_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A11/Disproof.lean"
+      sorry_count: 0
+    - declaration: "ArgoCDCodeCert.BugInjection.Historical.A12.a12_disproof_buggy_violates_spec"
+      file: "lean/ArgoCDCodeCert/BugInjection/Historical/A12/Disproof.lean"
+      sorry_count: 0
+
+comparator:
+  manifest: "comparator.json"
+  domain_manifest: "comparator/argocd.json"
+  comparator_hash: "dd4f0f77f11e5282a3098470b3b4ce8df06591799cdbb026adbad0bd20b0ea91"

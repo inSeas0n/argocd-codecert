@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "version": "1.1.0",
+  "commit": "1c7e19f886f8e27f9dbba0bedc019a4cb34bfdb6",
+  "source_path": "dist/ConstellationCoreSingle.lean",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "bytes": 121482,
+  "raw_lines": 2466,
+  "sha256": "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623",
+  "verbatim_unmodified": true,
+  "excluded_from_project_owned_tier1_denominator": true
+}

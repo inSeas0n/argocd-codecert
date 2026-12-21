@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use ArgoCDCodeCert in research or formal verification benchmarks, please cite it as below."
+type: software
+title: "ArgoCDCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of argoproj/argo-cd v3.6.7"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/inSeas0n/argocd-codecert"
+url: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification campaign certifying 12 verified 2026 security
+  advisories (A1-A12: 3 CRITICAL, 8 HIGH, 1 MEDIUM) in argoproj/argo-cd v3.6.7 with 112
+  axiom-locked public project theorems (<= {propext}, zero Classical.choice), 5/5 Palomar kernels,
+  2,112/2,112 live Pure-Go golden-vector parity (CGO_ENABLED=0), 12/12 isolated TempDir
+  CVE-reintroduction disproofs, and 0.6246% project-owned Tier-1 TCB excluding vendored
+  ConstellationCoreSingle.lean v1.1.0.
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - formal-verification
+  - lean4
+  - argocd
+  - kubernetes
+  - gitops
+  - go
+  - security-advisories
+  - palomar
+references:
+  - type: software
+    title: "constellation-core"
+    authors:
+      - family-names: Endres
+        given-names: Jordan D.
+        orcid: "https://orcid.org/0009-0007-1081-324X"
+    doi: "10.5281/zenodo.25484247"
+    repository-code: "https://github.com/inSeas0n/constellation-core"

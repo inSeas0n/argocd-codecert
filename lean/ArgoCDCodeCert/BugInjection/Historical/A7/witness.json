@@ -1,0 +1,16 @@
+{
+  "bug_id": "A7",
+  "slug": "repo_upsert_rbac_bypass",
+  "advisory_id": "GHSA-mfgm-4p7x-3ccr",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 7.7,
+  "cwe": "CWE-863",
+  "pillar": "III",
+  "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+  "target_files": [
+    "server/repository/repository.go"
+  ],
+  "witness_token": "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A7.a7_disproof_buggy_violates_spec"
+}

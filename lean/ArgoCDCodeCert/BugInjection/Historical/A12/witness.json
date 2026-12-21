@@ -1,0 +1,16 @@
+{
+  "bug_id": "A12",
+  "slug": "login_ratelimit_race_bypass",
+  "advisory_id": "GHSA-4439-h7jw-5cjj",
+  "cve_id": "CVE-2025-61560",
+  "severity": "HIGH",
+  "cvss": 7.5,
+  "cwe": "CWE-362",
+  "pillar": "IV",
+  "upstream_fix_commit": "d5dd7019ee65be8895133fe4df554e28074242c4",
+  "target_files": [
+    "util/session/sessionmanager.go"
+  ],
+  "witness_token": "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A12.a12_disproof_buggy_violates_spec"
+}

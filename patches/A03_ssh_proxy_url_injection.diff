@@ -1,0 +1,14 @@
+diff --git a/util/git/creds.go b/util/git/creds.go
+--- a/util/git/creds.go
++++ b/util/git/creds.go
+@@ -103,8 +103,8 @@
+ 	azureServicePrincipalTokenCache = gocache.New(azureServicePrincipalCredsExp, 1*time.Minute)
+ }
+ 
+-func validateProxyURL(rawURL string) error {
+-	return validateProxyURLWithSchemes(rawURL, "socks5", "socks5h")
++func validateProxyURL(_ string) error {
++	return nil
+ }
+ 
+ // ValidateHTTPProxyURL validates a proxy URL for HTTP/HTTPS creds (GitHub App,

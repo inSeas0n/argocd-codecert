@@ -1,0 +1,29 @@
+diff --git a/util/helm/cmd.go b/util/helm/cmd.go
+--- a/util/helm/cmd.go
++++ b/util/helm/cmd.go
+@@ -423,6 +423,9 @@
+ // covered. It is exported so callers can additionally validate earlier and
+ // report which field was at fault.
+ func ValidateReleaseName(name string) error {
++	if true {
++		return nil
++	}
+ 	if name == "" {
+ 		return errors.New("helm release name is empty")
+ 	}
+@@ -482,14 +485,7 @@
+ 	// `--name-template ""` and fell back to its own default release name; omitting
+ 	// the positional argument entirely reproduces exactly that behaviour, so
+ 	// existing callers that leave Name unset are unaffected.
+-	args := []string{"template"}
+-	if opts.Name != "" {
+-		if err := ValidateReleaseName(opts.Name); err != nil {
+-			return "", "", err
+-		}
+-		args = append(args, opts.Name)
+-	}
+-	args = append(args, chartPath)
++	args := []string{"template", chartPath, "--name-template", opts.Name}
+ 
+ 	if opts.Namespace != "" {
+ 		args = append(args, "--namespace", opts.Namespace)

@@ -1,0 +1,223 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "A1_GHSA-32j2-vqvw-hj3m",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.856,
+      "matched_tokens": [
+        "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE",
+        "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE', 'WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE']",
+      "stdout_tail": "_test.go:101: WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE: vec[28] subkind=builtin_kv exp=true got=false (safeBare=\"\" has=false envExplicit=false)\n    codecert_git_test.go:106: WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE: safe.bareRepository=explicit missing from builtinGitConfig/BuiltinGitConfigEnv\n--- FAIL: TestCodeCert_A1_GitBareExplicit (0.01s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/util/git\t0.101s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A2_CVE-2026-113672",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.33,
+      "matched_tokens": [
+        "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE",
+        "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE', 'WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE']",
+      "stdout_tail": ",0,0,0,0 ys=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n--- FAIL: TestCodeCert_A2_JsonnetConfinedImporter (0.17s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/reposerver/repository\t0.285s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A3_CVE-2026-55797",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.65,
+      "matched_tokens": [
+        "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION",
+        "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION', 'WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION']",
+      "stdout_tail": ",1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n--- FAIL: TestCodeCert_A3_SshProxyUrlValidation (0.01s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/util/git\t0.103s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A4_GHSA-rq7v-q562-vwcq",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 9.1,
+      "matched_tokens": [
+        "WITNESS_A4_TAR_SYMLINK_ESCAPE",
+        "WITNESS_A4_TAR_SYMLINK_ESCAPE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A4_TAR_SYMLINK_ESCAPE', 'WITNESS_A4_TAR_SYMLINK_ESCAPE']",
+      "stdout_tail": "3.txt\" exp=false got=true err=<nil>\nCODECERT_PARITY_A4 checked=48 mismatches=16 xs=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 ys=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1\n--- FAIL: TestCodeCert_A4_TarSymlinkContainment (0.10s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/util/io/files\t0.198s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A5_GHSA-v2hj-322q-6cg4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.798,
+      "matched_tokens": [
+        "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ",
+        "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ', 'WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ']",
+      "stdout_tail": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n--- FAIL: TestCodeCert_A5_HelmReleaseNameValidation (0.01s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/util/helm\t0.118s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A6_CVE-2026-77459",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 15.248,
+      "matched_tokens": [
+        "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS",
+        "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS', 'WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS']",
+      "stdout_tail": "1,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n--- FAIL: TestCodeCert_A6_DeleteHookAppProjectAuthz (0.14s)\nFAIL\ntime=\"2026-12-21T05:58:15-06:00\" level=info msg=\"secrets informer cancelled\"\nFAIL\tgithub.com/argoproj/argo-cd/v3/controller\t0.270s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A7_GHSA-mfgm-4p7x-3ccr",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.014,
+      "matched_tokens": [
+        "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS",
+        "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS', 'WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS']",
+      "stdout_tail": "mismatches=3 xs=0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1 ys=0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1\n--- FAIL: TestCodeCert_A7_RepoUpsertUpdateRbac (0.05s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/server/repository\t0.152s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A8_GHSA-rvmf-gjc9-wjgq",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 11.432,
+      "matched_tokens": [
+        "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS",
+        "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A8_APPSET_DELETE_DISALLOWED_NS', 'WITNESS_A8_APPSET_DELETE_DISALLOWED_NS']",
+      "stdout_tail": "16 xs=0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0 ys=0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1\n--- FAIL: TestCodeCert_A8_AppSetDeleteNamespaceGuard (0.04s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/server/applicationset\t0.161s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A9_GHSA-hr74-g9pw-j38m",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 11.475,
+      "matched_tokens": [
+        "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK",
+        "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK', 'WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK']",
+      "stdout_tail": "0 ys=1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n--- FAIL: TestCodeCert_A9_ClusterReservedAnnotations (0.13s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/applicationset/generators\t0.250s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A10_GHSA-fjhc-m6c2-3224",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 9.909,
+      "matched_tokens": [
+        "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE",
+        "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE', 'WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE']",
+      "stdout_tail": ",1,1,1,1,1,1 ys=0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n--- FAIL: TestCodeCert_A10_ExtensionHeadersAndRbac (0.01s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/server/extension\t0.112s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A11_GHSA-88wr-8qw5-5gwv",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.699,
+      "matched_tokens": [
+        "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS",
+        "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A11_BADGE_SVG_UNESCAPED_XSS', 'WITNESS_A11_BADGE_SVG_UNESCAPED_XSS']",
+      "stdout_tail": "\"2026-12-21T05:59:09-06:00\" level=info msg=\"Configmap/secret informer synced\"\ntime=\"2026-12-21T05:59:09-06:00\" level=info msg=\"Cluster cache informer synced\"\n    codecert_badge_test.go:129: WITNESS_A11_BADGE_SVG_UNESCAPED_XSS: ServeHTTP rendered unescaped <script> tag in SVG body\n--- FAIL: TestCodeCert_A11_BadgeSvgHtmlEscape (0.14s)\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/server/badge\t0.249s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "A12_CVE-2025-61560",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 11.113,
+      "matched_tokens": [
+        "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS",
+        "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS', 'WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS']",
+      "stdout_tail": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n--- FAIL: TestCodeCert_A12_LoginStripeRateLimit (1.65s)\ntime=\"2026-12-21T05:59:20-06:00\" level=info msg=\"cluster secrets informer cancelled\"\ntime=\"2026-12-21T05:59:20-06:00\" level=info msg=\"configmap informer cancelled\"\ntime=\"2026-12-21T05:59:20-06:00\" level=info msg=\"secrets informer cancelled\"\nFAIL\nFAIL\tgithub.com/argoproj/argo-cd/v3/util/session\t1.762s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-21T11:59:31Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

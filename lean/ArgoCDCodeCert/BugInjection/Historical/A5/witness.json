@@ -1,0 +1,17 @@
+{
+  "bug_id": "A5",
+  "slug": "helm_release_name_template_injection",
+  "advisory_id": "GHSA-v2hj-322q-6cg4",
+  "cve_id": null,
+  "severity": "MEDIUM",
+  "cvss": 6.5,
+  "cwe": "CWE-94",
+  "pillar": "II",
+  "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+  "target_files": [
+    "util/helm/cmd.go",
+    "reposerver/repository/repository.go"
+  ],
+  "witness_token": "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A5.a5_disproof_buggy_violates_spec"
+}

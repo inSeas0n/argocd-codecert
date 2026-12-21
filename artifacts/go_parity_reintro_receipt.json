@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "upstream_target": "argoproj/argo-cd@v3.6.7",
+  "passed": true,
+  "verdict": "PASS_DUAL_LAYER_PARITY_AND_REINTRO",
+  "live_repo_unchanged": true,
+  "epistemic_null_floor_n": 5,
+  "anti_goodhart_integer_ratio_ok": true,
+  "layer1a_blackbox": {
+    "passed": true,
+    "checked_vectors": 1433,
+    "pearson_r": 1.0
+  },
+  "layer1b_whitebox_parity": {
+    "passed": true,
+    "subpackages_tested": 11,
+    "checked_vectors": 2112,
+    "agreed_vectors": 2112,
+    "mismatches": 0,
+    "pearson_r": 1.0,
+    "u_curve_divergence": false,
+    "by_advisory": [
+      {
+        "advisory": "A1",
+        "checked": 32,
+        "mismatches": 0,
+        "agreed": 32,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A2",
+        "checked": 128,
+        "mismatches": 0,
+        "agreed": 128,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A3",
+        "checked": 384,
+        "mismatches": 0,
+        "agreed": 384,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A4",
+        "checked": 48,
+        "mismatches": 0,
+        "agreed": 48,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A5",
+        "checked": 512,
+        "mismatches": 0,
+        "agreed": 512,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A6",
+        "checked": 128,
+        "mismatches": 0,
+        "agreed": 128,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A7",
+        "checked": 64,
+        "mismatches": 0,
+        "agreed": 64,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A8",
+        "checked": 64,
+        "mismatches": 0,
+        "agreed": 64,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A9",
+        "checked": 128,
+        "mismatches": 0,
+        "agreed": 128,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A10",
+        "checked": 128,
+        "mismatches": 0,
+        "agreed": 128,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A11",
+        "checked": 256,
+        "mismatches": 0,
+        "agreed": 256,
+        "display_rate": 1.0
+      },
+      {
+        "advisory": "A12",
+        "checked": 240,
+        "mismatches": 0,
+        "agreed": 240,
+        "display_rate": 1.0
+      }
+    ]
+  },
+  "layer2_cve_reintro": {
+    "total_cases": 12,
+    "passed_cases": 12,
+    "surrogate_anchor_pearson_r": 1.0,
+    "cases": [
+      {
+        "case_id": "A1_GHSA-32j2-vqvw-hj3m",
+        "subpkg": "./util/git",
+        "patch": "patches/A01_git_bare_repo_rce.diff",
+        "patch_sha256": "308870e94c61620ac5b9edb389647796745abb184ac9ddbc33846aa2b85f9973",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A1_GIT_BARE_REPO_IMPLICIT_RCE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A2_CVE-2026-113672",
+        "subpkg": "./reposerver/repository",
+        "patch": "patches/A02_jsonnet_unconfined_import.diff",
+        "patch_sha256": "42ce86a14eb8ccaf6662c9dd6dfdeb5a7cfd47d1746ec651f8d5dbabbb48a7d9",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A2_JSONNET_UNCONFINED_IMPORT_ESCAPE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A3_CVE-2026-55797",
+        "subpkg": "./util/git",
+        "patch": "patches/A03_ssh_proxy_url_injection.diff",
+        "patch_sha256": "6196abad9e1360006ca0272075f598611173832823c8a09e7034c07913f43f7f",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A3_SSH_PROXY_URL_CMD_INJECTION",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A4_GHSA-rq7v-q562-vwcq",
+        "subpkg": "./util/io/files",
+        "patch": "patches/A04_tar_symlink_dst_escape.diff",
+        "patch_sha256": "7bbd7a9fff027820b091dfd3d2670a40c1ef96dbbca8c2ee3863b924ed6b9ac8",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A4_TAR_SYMLINK_ESCAPE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A5_GHSA-v2hj-322q-6cg4",
+        "subpkg": "./util/helm",
+        "patch": "patches/A05_helm_release_name_template_injection.diff",
+        "patch_sha256": "78e287c093f57c9efc677041c0e0954cc82dba4e380c01cc7f51bbe815efa684",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A5_HELM_RELEASE_NAME_TEMPLATE_INJ",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A6_CVE-2026-77459",
+        "subpkg": "./controller",
+        "patch": "patches/A06_delete_hook_appproject_bypass.diff",
+        "patch_sha256": "5fca7e9685123507baec9423ee250e00ffd3e5250ddfa62dbe5d4cc75e94fe56",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A6_DELETE_HOOK_APPPROJECT_BYPASS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A7_GHSA-mfgm-4p7x-3ccr",
+        "subpkg": "./server/repository",
+        "patch": "patches/A07_repo_upsert_rbac_bypass.diff",
+        "patch_sha256": "d49625f2c1016f9aeb15516f18363e191e4ddfcd52a4fe3ae44e57f13793de13",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A7_REPO_UPSERT_UPDATE_RBAC_BYPASS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A8_GHSA-rvmf-gjc9-wjgq",
+        "subpkg": "./server/applicationset",
+        "patch": "patches/A08_appset_delete_ns_bypass.diff",
+        "patch_sha256": "113e6d7822a844b7c410db2e697d53b7c94255c886dd6942a9e2f2f83bbedf65",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A9_GHSA-hr74-g9pw-j38m",
+        "subpkg": "./applicationset/generators",
+        "patch": "patches/A09_cluster_generator_secret_annot_leak.diff",
+        "patch_sha256": "6964a712e441549d75bf81e71cc9b53d48627741bdeade47f099390cd3e7a34e",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A9_CLUSTER_RESERVED_ANNOT_LEAK",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A10_GHSA-fjhc-m6c2-3224",
+        "subpkg": "./server/extension",
+        "patch": "patches/A10_extension_headers_and_rbac_collapse.diff",
+        "patch_sha256": "a7530db2e5b21915245edaff1fa9016fe0939f3f103c94286c1a5b6b440f191b",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A10_EXTENSION_HEADER_SPOOF_OR_RBAC_COLLAPSE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A11_GHSA-88wr-8qw5-5gwv",
+        "subpkg": "./server/badge",
+        "patch": "patches/A11_badge_svg_stored_xss.diff",
+        "patch_sha256": "8389eb3a01abf902c33f1105f068b1b4ba5cf5ed6a1bcf985301a5f74f1a8ffc",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A11_BADGE_SVG_UNESCAPED_XSS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "A12_CVE-2025-61560",
+        "subpkg": "./util/session",
+        "patch": "patches/A12_login_ratelimit_race_bypass.diff",
+        "patch_sha256": "26644511b4a6677be0ac6d5d11c4c7a615c8a820b31291c6afca7a6fb707bb04",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_A12_LOGIN_STRIPE_RACE_BYPASS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      }
+    ]
+  }
+}

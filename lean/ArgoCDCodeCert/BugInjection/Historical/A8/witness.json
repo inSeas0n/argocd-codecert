@@ -1,0 +1,16 @@
+{
+  "bug_id": "A8",
+  "slug": "appset_delete_ns_bypass",
+  "advisory_id": "GHSA-rvmf-gjc9-wjgq",
+  "cve_id": null,
+  "severity": "HIGH",
+  "cvss": 7.1,
+  "cwe": "CWE-863",
+  "pillar": "III",
+  "upstream_fix_commit": "5b88885b40c1e47f49ae750b170e98d665643f8d",
+  "target_files": [
+    "server/applicationset/applicationset.go"
+  ],
+  "witness_token": "WITNESS_A8_APPSET_DELETE_DISALLOWED_NS",
+  "lean_disproof_theorem": "ArgoCDCodeCert.BugInjection.Historical.A8.a8_disproof_buggy_violates_spec"
+}

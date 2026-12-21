@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "passed": true,
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "max_tier1_ratio": 0.05,
+  "anti_goodhart_vendor_excluded": true,
+  "vendor_sha256_verified": true,
+  "files_scanned_project_owned": 70,
+  "files_scanned_full_repo": 71,
+  "four_strata_project_owned": {
+    "stratum1_tier1_spec_loc": 38,
+    "stratum2_tier2_model_loc": 563,
+    "stratum3_disjoint_proof_loc": 1955,
+    "stratum4_safe_host_loc": 3528,
+    "verified_lean_project_loc": 2518,
+    "disjoint_proof_lean_loc": 1955,
+    "total_project_owned_loc": 6084,
+    "tier1_ratio": 0.006246,
+    "tier1_pct": 0.6246,
+    "strata_sum_matches_total": true
+  },
+  "five_strata_full_repo": {
+    "stratum1_tier1_spec_loc": 38,
+    "stratum2_tier2_model_loc": 563,
+    "stratum3_disjoint_proof_loc": 1955,
+    "stratum4_safe_host_loc": 3528,
+    "stratum5_vendored_canon_loc": 2036,
+    "total_full_repo_loc": 8120,
+    "tier1_full_repo_ratio": 0.00468,
+    "tier1_full_repo_pct": 0.468
+  },
+  "lean_violations": [],
+  "go_violations": [],
+  "per_file": [
+    {
+      "path": "harness/parity_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 585,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_badge_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 117,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_controller_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 194,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_extension_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 143,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_files_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 147,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_generators_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 127,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_git_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 132,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_helm_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 72,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_reposerver_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 112,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_server_appset_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 121,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_server_repo_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 153,
+      "violations": []
+    },
+    {
+      "path": "harness/whitebox/codecert_session_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 211,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A1/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A1/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A1/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 16,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A10/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A10/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A10/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 22,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A11/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A11/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A11/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A12/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A12/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A12/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 16,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A2/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A2/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A2/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 18,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A3/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A3/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A3/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 28,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A4/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A4/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A4/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 24,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A5/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A5/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A5/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A6/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A6/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 17,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A6/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 28,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A7/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A7/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A7/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 22,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A8/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A8/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A8/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 16,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A9/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A9/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 15,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/BugInjection/Historical/A9/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Proofs/ApiAuthBadgeProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 165,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Proofs/ArchiveHelmProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 146,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Proofs/GitConfinementProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 196,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Proofs/MasterSoundness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 53,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Proofs/RbacAppSetProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 90,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Spec/ApiAuthBadge.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 143,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Spec/ArchiveHelm.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 91,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Spec/GitConfinement.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 185,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Spec/RbacAppSet.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 144,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "stratum1_tier1_spec",
+      "loc": 38,
+      "violations": []
+    },
+    {
+      "path": "lean/ArgoCDCodeCert.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 116,
+      "violations": []
+    },
+    {
+      "path": "lean/EmitGoldenVectors.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 537,
+      "violations": []
+    },
+    {
+      "path": "lean/Vendor/ConstellationCoreSingle.lean",
+      "language": "lean",
+      "stratum": "stratum5_vendored_canon",
+      "loc": 2036,
+      "violations": []
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 113,
+      "violations": []
+    },
+    {
+      "path": "scripts/__init__.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 1,
+      "violations": []
+    },
+    {
+      "path": "scripts/audit_live_argocd.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 205,
+      "violations": []
+    },
+    {
+      "path": "scripts/export_hf_bugs.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 123,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_cve_reintro.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 288,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_go_witness.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 89,
+      "violations": []
+    },
+    {
+      "path": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 459,
+      "violations": []
+    },
+    {
+      "path": "tests/test_argocd.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 249,
+      "violations": []
+    }
+  ]
+}
