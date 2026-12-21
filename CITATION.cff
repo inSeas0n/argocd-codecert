@@ -4,6 +4,14 @@ type: software
 title: "ArgoCDCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of argoproj/argo-cd v3.6.7"
 version: "1.0.0"
 date-released: "2026-12-21"
+doi: "10.5281/zenodo.25489168"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25489168"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25489167"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: MIT
 repository-code: "https://github.com/inSeas0n/argocd-codecert"
 url: "https://jordanendres.com"

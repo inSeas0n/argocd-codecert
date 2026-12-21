@@ -12,6 +12,7 @@
 [![Go Parity](https://img.shields.io/badge/Go%20Parity-2%2C112%2F2%2C112%20(r%3D1.0)-1A56DB.svg)](artifacts/go_parity_reintro_receipt.json)
 [![CVE Reintro](https://img.shields.io/badge/CVE--Reintro-12%2F12%20Caught-C5221F.svg)](artifacts/rc_cve_reintro_receipt.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475467.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25489167.svg)](https://doi.org/10.5281/zenodo.25489167)
 <!-- fleet:constellation:end -->
 
 `ArgoCDCodeCert` is a Pure-`Init` Lean `4.37.0` real-code formal verification campaign targeting **`argoproj/argo-cd` `v3.6.7`** (`803c55c4f03d8800ec228b9c24dd302c23df2ec1`, Apache-2.0). It certifies **12 verified 2026 advisories (`A1–A12`: `3` CRITICAL, `8` HIGH, `1` MEDIUM)** across Git/Jsonnet confinement, tar/Helm validation, AppProject/Repository/ApplicationSet RBAC, and extension headers, SVG escaping, and 256-stripe login rate limiting.

@@ -6,6 +6,7 @@
   "datePublished": "2026-12-21",
   "dateModified": "2026-12-21",
   "license": "https://spdx.org/licenses/MIT",
+  "identifier": "https://doi.org/10.5281/zenodo.25489168",
   "codeRepository": "https://github.com/inSeas0n/argocd-codecert",
   "url": "https://jordanendres.com",
   "description": "Pure-Init Lean 4.37.0 real-code formal verification of argoproj/argo-cd v3.6.7 across 12 verified 2026 security advisories (A1-A12), with 112 axiom-locked theorems (<= {propext}, zero Classical.choice), 5/5 Palomar kernels, 2,112/2,112 live Pure-Go golden-vector parity (CGO_ENABLED=0), 12/12 isolated TempDir CVE-reintroduction proofs, and 0.6246% project-owned Tier-1 TCB.",
