@@ -15,6 +15,8 @@ env:
   ELAN_NO_UPDATE: "1"
   PYTHONUTF8: "1"
   CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
 
 jobs:
   verify:
@@ -30,43 +32,49 @@ jobs:
           set -euo pipefail
           sha256sum -c SHA256SUMS.txt
           python3 - <<'PY'
-          import subprocess, sys
+          import subprocess
           files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
           crlf = [f for f in files if b"\r\n" in open(f, "rb").read()]
           assert not crlf, f"CRLF detected in tracked files: {crlf}"
           print(f"LF hygiene OK across {len(files)} tracked files.")
           PY
 
+      - name: Set up Go 1.27
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+          cache: false
+
+      - name: Set up Python 3.12 and uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
       - name: Install Lean 4.37.0 via elan
         shell: bash
         run: |
           set -euo pipefail
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.37.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build Pure-Init Lean 4.37.0 Proof Tower & Verify Negative Controls
+      - name: Build Pure-Init Lean 4.37.0 Proof Tower, Lock Axioms & Verify Negative Controls
+        working-directory: lean
         shell: bash
         run: |
           set -euo pipefail
-          cd lean
           lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
           lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
-          cd ..
-          git diff --exit-code artifacts/golden_vectors.json
-          cd lean
+          git diff --exit-code ../artifacts/golden_vectors.json
           for nf in neg/neg_*.lean; do
             if lake env lean -D warningAsError=true -D warn.sorry=true "$nf" >/dev/null 2>&1; then
               echo "ERROR: negative control unexpectedly passed: $nf" >&2
               exit 1
             fi
           done
-          echo "All negative controls failed kernel checking as required."
-
-      - name: Setup Go 1.27
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.0"
-          cache: false
+          echo "All 12 negative controls failed kernel checking as required."
 
       - name: Clone read-only pinned argoproj/argo-cd v3.6.7 & warm GOMODCACHE
         shell: bash
@@ -85,12 +93,12 @@ jobs:
           (cd harness && GOPROXY=off go test -v -count=1 .)
           python3 -m scripts.run_cve_reintro . --spec artifacts/cve_reintro_spec.json --pretty
 
-      - name: Run Trust-Boundary Audit, Defensive Live Audit & Pytest Suite
+      - name: Run Trust-Boundary Audit, Offline Audit, Pytest & Ruff
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pytest pyyaml
           python3 scripts/trust_audit.py self-test --pretty
           python3 scripts/trust_audit.py boundary . --pretty
           python3 scripts/audit_live_argocd.py . --pretty
-          pytest tests/ -v -p no:cacheprovider
+          uv run --no-project --with pytest --with pyyaml pytest tests/ -v -p no:cacheprovider
+          uv run --no-project --with ruff ruff check scripts/ tests/

@@ -14,9 +14,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-475467.svg)](LICENSE)
 <!-- fleet:constellation:end -->
 
-`ArgoCDCodeCert` is a Pure-`Init` Lean `4.37.0` real-code formal verification campaign targeting **`argoproj/argo-cd` tag `v3.6.7`** (`803c55c4f03d8800ec228b9c24dd302c23df2ec1`, Apache-2.0). It certifies **12 verified 2026 security advisories (`A1–A12`: `3` CRITICAL, `8` HIGH, `1` MEDIUM)** across Git/Jsonnet confinement, archive extraction and Helm release validation, multi-tenant AppProject/Repository/ApplicationSet RBAC, and extension headers, SVG badge escaping, and 256-stripe login rate limiting.
+`ArgoCDCodeCert` is a Pure-`Init` Lean `4.37.0` real-code formal verification campaign targeting **`argoproj/argo-cd` `v3.6.7`** (`803c55c4f03d8800ec228b9c24dd302c23df2ec1`, Apache-2.0). It certifies **12 verified 2026 advisories (`A1–A12`: `3` CRITICAL, `8` HIGH, `1` MEDIUM)** across Git/Jsonnet confinement, tar/Helm validation, AppProject/Repository/ApplicationSet RBAC, and extension headers, SVG escaping, and 256-stripe login rate limiting.
 
-Every theorem depends strictly on `<= {propext}` (`108` zero-axiom `[]`, `4` `[propext]`-only, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`, `0` `native_decide`), replays across **5/5 independent Palomar kernels**, and binds directly to live `argo-cd v3.6.7` Go code (`CGO_ENABLED=0`) over **2,112 Lean-emitted golden vectors** (`1,210` accept + `902` reject across `11` Go subpackages, `0` mismatches, `r = 1.0`) and **12/12 isolated `TemporaryDirectory()` CVE-reintroduction diffs**.
+All `112` public theorems depend strictly on `<= {propext}` (`108` `[]`, `4` `[propext]`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`, `0` `native_decide`), replay across **5/5 Palomar kernels**, and bind to live `argo-cd v3.6.7` Go (`CGO_ENABLED=0`) over **2,112 golden vectors** (`1,210` accept + `902` reject across `11` subpackages, `0` mismatches, `r = 1.0`) and **12/12 isolated TempDir CVE-reintroductions**.
 
 ## Verified 12-Advisory Four-Pillar Registry (`v3.6.7`)
 
@@ -37,7 +37,7 @@ Every theorem depends strictly on `<= {propext}` (`108` zero-axiom `[]`, `4` `[p
 
 ## Anti-Goodhart Dual TCB & Proof Receipts
 
-The Tier-1 security specification ([SecuritySpec.lean](lean/ArgoCDCodeCert/Spec/SecuritySpec.lean)) is audited strictly against the **4-strata project-owned denominator**, excluding verbatim vendored [ConstellationCoreSingle.lean](lean/Vendor/ConstellationCoreSingle.lean) v1.1.0 (`2,036` code LOC, `2,466` raw lines, `0` edits, SHA-256 `b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623`):
+The Tier-1 spec ([SecuritySpec.lean](lean/ArgoCDCodeCert/Spec/SecuritySpec.lean)) is audited strictly against the **4-strata project-owned denominator**, excluding verbatim vendored [ConstellationCoreSingle.lean](lean/Vendor/ConstellationCoreSingle.lean) v1.1.0 (`2,036` code LOC, `2,466` lines, SHA-256 `b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623`):
 
 | Stratum | Scope | Code LOC | 4-Strata % | 5-Strata % |
 | :--- | :--- | :---: | :---: | :---: |
@@ -59,15 +59,15 @@ The Tier-1 security specification ([SecuritySpec.lean](lean/ArgoCDCodeCert/Spec/
 git clone --depth 1 --branch v3.6.7 https://github.com/argoproj/argo-cd.git third_party/argo-cd
 (cd third_party/argo-cd && CGO_ENABLED=0 go mod download)
 
-# 1. Pure-Init Lean 4.37.0 build, 112-theorem axiom lock, 2,112 golden vectors, and 12/12 neg controls
+# 1. Pure-Init Lean 4.37.0 build, axiom lock, and 2,112 golden vectors
 (cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
 (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
 
-# 2. Dual-Layer Pure-Go parity (Layer 1A 1,433/1,433 + Layer 1B 2,112/2,112) & 12/12 TempDir CVE-reintro
+# 2. Dual-Layer Pure-Go parity (1,433 black-box + 2,112 white-box) & 12/12 TempDir CVE-reintro
 CGO_ENABLED=0 GOTOOLCHAIN=local go test -C harness -v .
 python -m scripts.run_cve_reintro . --spec artifacts/cve_reintro_spec.json --pretty
 
-# 3. Anti-Goodhart Dual-TCB self-test, offline audit, and Python suite
+# 3. Dual-TCB self-test, offline audit, and pytest
 python -m scripts.trust_audit self-test --pretty
 python -m scripts.trust_audit boundary . --pretty
 python -m scripts.audit_live_argocd . --pretty
